@@ -24,11 +24,28 @@ TEXT = (
 )
 
 
-def main():
+SLOTS = ["[PRODUCT:", "[SURFACE:", "[BACKGROUND:", "[LIGHT:", "[ANGLE:",
+         "[LENS:", "[FRAME:", "[PALETTE:", "[STYLE:", "[RATIO:"]
+EXAMPLE_VALUES = ["ceramic mug", "stone slab", "warm-white sweep",
+                  "softbox 45° left", "eye-level", "85mm macro", "70%",
+                  "warm neutrals", "catalog style", "4:5"]
+
+
+def check_entry():
     words = len(TEXT.split())
     chars = len(TEXT)
     assert words < 120, words
     assert 1 <= chars <= 780, chars
+    template, example = TEXT.split("\nEXAMPLE: ", 1)
+    for slot in SLOTS:
+        assert slot in template, slot
+    for value in EXAMPLE_VALUES:
+        assert value in example, value
+    assert "Negative:" in template and "Negative:" in example
+
+
+def main():
+    check_entry()
     if os.path.isdir("/output"):
         out_path = "/output/entry.txt"
     else:
